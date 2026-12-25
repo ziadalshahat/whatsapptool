@@ -66,23 +66,45 @@ app.use((err, req, res, next) => {
   });
 });
 
-// Start Server
-const startServer = async () => {
-  try {
-    await connectDB();
-    await initializeStore();
-
-    app.listen(PORT, () => {
-      console.log('========================================================');
-      console.log(`🚀 Customer Balance & WhatsApp Reconciliation System`);
-      console.log(`📡 URL: http://localhost:${PORT}`);
-      console.log(`💾 Storage: ${dbStatus.storageType}`);
-      console.log('========================================================');
-    });
-  } catch (error) {
-    console.error('Failed to start server:', error);
-    process.exit(1);
+// Ensure DB & store are initialized once (for both local & Vercel serverless)
+let initPromise = null;
+const ensureInitialized = async () => {
+  if (!initPromise) {
+    initPromise = (async () => {
+      await connectDB();
+      await initializeStore();
+    })();
   }
+  return initPromise;
 };
 
-startServer();
+app.use(async (req, res, next) => {
+  if (req.originalUrl.startsWith('/api')) {
+    await ensureInitialized();
+  }
+  next();
+});
+
+// Start Server (skip app.listen on Vercel serverless)
+if (!process.env.VERCEL) {
+  const startServer = async () => {
+    try {
+      await ensureInitialized();
+
+      app.listen(PORT, () => {
+        console.log('========================================================');
+        console.log(`🚀 Customer Balance & WhatsApp Reconciliation System`);
+        console.log(`📡 URL: http://localhost:${PORT}`);
+        console.log(`💾 Storage: ${dbStatus.storageType}`);
+        console.log('========================================================');
+      });
+    } catch (error) {
+      console.error('Failed to start server:', error);
+      process.exit(1);
+    }
+  };
+
+  startServer();
+}
+
+export default app;
