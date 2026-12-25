@@ -1,0 +1,19 @@
+{
+  "name": "whatsapp-customer-reconciliation-tool",
+  "version": "1.0.0",
+  "description": "نظام إدارة أرصدة العملاء ومطابقة الحسابات عبر واتساب",
+  "scripts": {
+    "start": "node server/src/server.js",
+    "server": "node server/src/server.js",
+    "client": "cd client && npm run dev",
+    "build": "cd client && npm run build"
+  },
+  "keywords": [
+    "whatsapp",
+    "reconciliation",
+    "customer-balance",
+    "accounting"
+  ],
+  "author": "",
+  "license": "ISC"
+}

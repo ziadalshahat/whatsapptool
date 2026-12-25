@@ -1,0 +1,60 @@
+:root {
+  /* Color Palette: Navy, Crisp White, Teal Accent */
+  --navy-950: #071526;
+  --navy-900: #0f2744;
+  --navy-850: #143258;
+  --navy-800: #1a365d;
+  --navy-700: #234e79;
+  --navy-600: #2e669e;
+
+  --teal-700: #0f766e;
+  --teal-600: #0d9488;
+  --teal-500: #14b8a6;
+  --teal-400: #2dd4bf;
+  --teal-100: #ccfbf1;
+  --teal-50: #f0fdfa;
+
+  --whatsapp-green: #25d366;
+  --whatsapp-dark: #128c7e;
+  --whatsapp-light: #e8f9ee;
+
+  --debt-color: #dc2626;
+  --debt-bg: #fef2f2;
+  --debt-border: #fecaca;
+
+  --credit-color: #059669;
+  --credit-bg: #ecfdf5;
+  --credit-border: #a7f3d0;
+
+  --zero-color: #475569;
+  --zero-bg: #f1f5f9;
+  --zero-border: #e2e8f0;
+
+  --bg-main: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f1f5f9;
+  --border-color: #e2e8f0;
+  --border-light: #f1f5f9;
+
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+  --text-white: #ffffff;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px 0 rgba(15, 39, 68, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(15, 39, 68, 0.08), 0 2px 4px -2px rgba(15, 39, 68, 0.05);
+  --shadow-lg: 0 10px 15px -3px rgba(15, 39, 68, 0.1), 0 4px 6px -4px rgba(15, 39, 68, 0.05);
+  --shadow-xl: 0 20px 25px -5px rgba(15, 39, 68, 0.12), 0 8px 10px -6px rgba(15, 39, 68, 0.05);
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+  --radius-pill: 9999px;
+
+  /* Typography */
+  --font-arabic: 'Cairo', 'IBM Plex Sans Arabic', system-ui, -apple-system, sans-serif;
+  --transition: all 0.2s ease-in-out;
+}
