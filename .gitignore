@@ -1,6 +1,6 @@
 node_modules/
 client/node_modules/
 server/node_modules/
-server/src/data/
+server/src/data/*.json
 .env
 .DS_Store
