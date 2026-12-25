@@ -81,7 +81,11 @@ const ensureInitialized = async () => {
 
 app.use(async (req, res, next) => {
   if (req.originalUrl.startsWith('/api')) {
-    await ensureInitialized();
+    try {
+      await ensureInitialized();
+    } catch (err) {
+      console.error('[INIT ERROR]', err);
+    }
   }
   next();
 });
